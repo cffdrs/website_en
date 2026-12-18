@@ -13,6 +13,11 @@ To receive our newsletters directly to your inbox, fill out the form at the link
 
 ---
 
+## Technical Notes
+- [Next Generation Brief 1](https://doi.org/10.4095/st000265)
+
+---
+
 ## Videos
 *If you’re experiencing issues with a video player, try refreshing this page. If the problem persists, click on 'Watch video on YouTube' in the video player.*
 

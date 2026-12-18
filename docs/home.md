@@ -8,9 +8,9 @@ The [Canadian Forest Fire Danger Rating System (CFFDRS)](https://natural-resourc
 
 This website is intended to:
 
-- inform users about the ongoing changes to the CFFDRS
 - centralize access to the code and documentation
 - host tutorials for new users in multiple programming languages
+- inform users about the ongoing code and technical changes to the CFFDRS
 
 Join our 
 <a href="../resources/#sign-up" target="_self">newsletter mailing list</a> to get email updates about the latest developments with CFFDRS2025.
@@ -22,16 +22,19 @@ For those unfamiliar with the CFFDRS, or for official information regarding wild
 
 ## Announcements
 
+### December 2026
+A new <a href="../resources/#technical-notes" target="_self">Technical Notes</a> series, *Next Generation Brief*, has been created by the CFS Fire Danger Group. [Next Generation Brief 1](https://doi.org/10.4095/st000265) provides an overview of the next generation FWI system, FWI2025.
+
 ### September 2026
 A minor code update has been released that includes changes to the FWI2025 license, various function name changes, and various bug fixes. See the [changelog](https://github.com/nrcan-cfs-fire/cffdrs-ng/blob/main/CHANGELOG.md#2026-08-13) for more details.
  
 A new article has been released by [*Simply Science*](https://natural-resources.canada.ca/stories/simply-science/simply-science-seconds-updating-canada-s-wildfire-danger-rating-system) that explains the ongoing and future updates to the CFFDRS. It includes a brief description of the new features in FWI2025 for a general audience.
 
-### June 2026
+### Past Announcements
+
+#### June 2026
 
 Excel calculators are now available to calculate FWI2025 as an alternative to running the C, Python, or R code. They have a simple, visual interface to input weather data, but can only calculate FWI2025 for one station at a time. Find them on the <a href="../resources/#excel-calculators" target="_self">Resources</a> page along with a user manual and quick start video.
-
-### Past Announcements
 
 #### February 2026
 Over the past six weeks, the Fire Danger Group delivered three in‑person FWI2025 workshops across the country. Each session focused on presenting the system updates, introducing the new grassland fire danger components, and sharing a proposed national fire danger classification method.
@@ -45,6 +48,63 @@ A code update has been released focused on updating the methods to convert daily
 ---
 
 ## FAQ
+
+#### General
+
+
+#### Timezone
+<div class="accordion">
+
+  <!-- Panel 1 -->
+  <div>
+    <input type="checkbox" name="panel" id="panel-1">
+    <label for="panel-1">What is the timezone input?</label>
+    <div class="accordion__content accordion__content--1">
+    <p>
+        <code>timezone</code> is one of the required inputs to run FWI2025. More specifically, it is the <a href="https://en.wikipedia.org/wiki/UTC_offset">UTC offset</a> corresponding to the times in a dataset (<code>yr</code>, <code>mon</code>, <code>day</code>, <code>hr</code>), and should be given in units of hours. It is required because UTC offset (along with latitude and longitude) is an essential piece of information to be able to calculate sunrise and sunset times.
+    </p>
+    </div>
+  </div>
+
+  <!-- Panel 2 -->
+  <div>
+    <input type="checkbox" name="panel" id="panel-2">
+    <label for="panel-2">How does the timezone input correspond to local time?</label>
+    <div class="accordion__content accordion__content--2">
+      <p>
+        If you know your weather data was collected in Local Standard Time (LST), the <code>timezone</code> parameter is simply the <a href="https://en.wikipedia.org/wiki/List_of_UTC_offsets">UTC offset of the LST</a>. This is true for any dataset that followed the <a href="https://ostrnrcan-dostrncan.canada.ca/handle/1845/219568">old CFFDRS standard</a> of collecting daily weather data at noon LST. If you know a dataset was collected in Local Daylight Time (LDT), this should be one hour ahead of LST, so add 1 to the UTC offset of the LST. For example, <a href="https://en.wikipedia.org/wiki/Eastern_Time_Zone">Eastern Standard Time</a> is 5 hours behind Coordinated Universal Time (UTC), which corresponds to a <code>timezone</code> input of -5.
+      </p>
+      <p>
+        To find the LST and UTC offset of a location (<code>lat</code>, <code>long</code>) programmatically, see the corresponding FWI2025 tutorial appendices for <a href="../tutorials/Hourly_FWI_Python/#appendix-timezone" target="_self">Python</a> and <a href="../tutorials/Hourly_FWI_R/#appendix-timezone" target="_self">R</a>.  
+      </p>
+    </div>
+  </div>
+
+  <!-- Panel 3 -->
+  <div>
+    <input type="checkbox" name="panel" id="panel-3">
+    <label for="panel-3">How does the timezone input correspond to UTC?</label>
+    <div class="accordion__content accordion__content--3">
+      <p>
+        The other common practise for weather data is to collect it in UTC. In this case, <code>timezone</code> should be set to 0.
+    </p>
+    </div>
+  </div>
+
+  <!-- Panel 4 -->
+  <div>
+    <input type="checkbox" name="panel" id="panel-4">
+    <label for="panel-4">What if I don't know the timezone my weather data was recorded in?</label>
+    <div class="accordion__content accordion__content--4">
+      <p>
+        The UTC offset that data is recorded in is independent of the location. If you do not know the timezone or UTC offset used for a dataset, the only thing you can do is guess what it is based on the diurnal fluctuations of the weather variables. Feel free to <a href="../contact" target = "_self">contact us</a> for more information or guidance.
+      </p>
+    </div>
+  </div>
+
+</div><!-- .accordion -->
+
+<br>
 
 - <a href="#can-fwi2025-be-used-with-the-current-fbp-system" target="_self">Can FWI2025 be used with the current FBP system?</a>
 - <a href="#why-is-timezone-required-and-how-do-i-determine-it" target="_self">Why is timezone required and how do I determine it?</a>
